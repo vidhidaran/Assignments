@@ -1,0 +1,7 @@
+SELECT id, name, maths, science, avg, grade
+FROM students
+WHERE avg = (
+    SELECT MAX(avg) 
+    FROM students 
+    WHERE avg < (SELECT MAX(avg) FROM students)
+);
